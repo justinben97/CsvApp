@@ -18,4 +18,8 @@ public class CustomerService {
     public Customer saveCustomer(Customer customer) {
         return customerRepository.save(customer);
     }
+
+    public Customer getCustomerByRef(String ref) {
+        return customerRepository.findByRef(ref).orElse(null);
+    }
 }

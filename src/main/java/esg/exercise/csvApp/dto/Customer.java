@@ -12,7 +12,7 @@ public class Customer {
     @GeneratedValue(strategy= GenerationType.AUTO)
     private Integer id;
 
-    @Column(nullable = false)
+    @Column(nullable = false, unique = true)
     private String ref;
 
     @Column(nullable = false)
@@ -32,6 +32,9 @@ public class Customer {
 
     @Column(nullable = false)
     private String postcode;
+
+    public Customer() {
+    }
 
     public Customer(Integer id, String ref, String name, String addressLine1, String addressLine2, String county, String country, String postcode) {
         this.id = id;
